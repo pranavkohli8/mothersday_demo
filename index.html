@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For [mothers name] - Mother's Day</title>
+    
+    <!-- Premium Artistic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fcf9f2;
+            --text-main: #2c2826;
+            --text-muted: #6b635e;
+            --accent: #d4a373;
+            --accent-light: #eaddcf;
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(212, 163, 115, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.22;
+            z-index: -1;
+            pointer-events: none;
+            filter: sepia(30%) contrast(90%);
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .script {
+            font-family: 'Pinyon Script', cursive;
+        }
+
+        /* --- Falling Petals Animation --- */
+        .petal-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(232, 186, 186, 0.6) 0%, rgba(212, 163, 115, 0.3) 100%);
+            border-radius: 15px 0 15px 0;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Artistic Separator --- */
+        .art-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            opacity: 0.7;
+        }
+        .art-divider::before, .art-divider::after {
+            content: "";
+            height: 1px;
+            width: 40px;
+            background: var(--accent);
+        }
+        .art-divider span {
+            margin: 0 15px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100dvh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-date {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-style: italic;
+            padding: 0 1rem;
+        }
+
+        /* Single Image Blocks (Gallery Framing) */
+        .image-block {
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .art-frame {
+            position: relative;
+            padding: 10px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+        
+        /* Inner matte frame effect */
+        .art-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid rgba(212, 163, 115, 0.4);
+            pointer-events: none;
+        }
+
+        .art-frame img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: contrast(95%) sepia(10%);
+        }
+
+        /* Letter Section */
+        .letter-section {
+            padding: 4rem 1.5rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 3.5rem 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .glass-card::before { content: "❦"; position: absolute; top: 15px; left: 15px; color: var(--accent); font-size: 1.5rem; opacity: 0.6; }
+        .glass-card::after { content: "❦"; position: absolute; top: 15px; right: 15px; color: var(--accent); font-size: 1.5rem; opacity: 0.6; transform: scaleX(-1); }
+
+        .glass-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .glass-card p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-main);
+            margin-bottom: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Tribute Blocks */
+        .tribute-block {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            z-index: 1;
+            position: relative;
+        }
+
+        .tribute-block h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .tribute-block p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 1.5rem 8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .serif-footer {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .signature {
+            font-size: 4.5rem;
+            color: var(--accent);
+            display: block;
+            margin-top: -0.5rem;
+            transform: rotate(-5deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="petal-container" id="petals"></div>
+
+    <section class="hero reveal">
+        <div class="script hero-date">Mother's day</div>
+        <h1>For [mothers name].</h1>
+        <div class="art-divider"><span>❀</span></div>
+        <p class="serif">The architect of our home, and the foundation of everything I am.</p>
+    </section>
+
+    <div class="image-block reveal">
+        <div class="art-frame">
+            <img src="https://images.unsplash.com/photo-1490750967868-88cb4aca8fec?q=80&w=800&auto=format&fit=crop" alt="Memory 1">
+        </div>
+    </div>
+
+    <section class="letter-section reveal">
+        <div class="glass-card">
+            <h2>A Quiet Dedication</h2>
+            <p>Today is a pause to honor the unseen and the unspoken. For the endless patience you showed when days were long, and the quiet sacrifices you made so that I could chase my ambitions.</p>
+            <p>Everything I have built, every milestone I cross, begins with the fact that you believed in me fiercely long before I learned to believe in myself. Your love didn't just give me life; it gave me direction.</p>
+            <div class="art-divider"><span>❦</span></div>
+        </div>
+    </section>
+
+    <div class="image-block reveal">
+        <div class="art-frame">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop" alt="Memory 2">
+        </div>
+    </div>
+
+    <section class="tribute-block reveal">
+        <h3>Unwavering Grace</h3>
+        <p>For navigating the complexities of life with a grace that makes the hardest challenges look effortless. You are the calm in every storm.</p>
+        <div class="art-divider"><span>❀</span></div>
+    </section>
+
+    <div class="image-block reveal">
+        <div class="art-frame">
+            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=800&auto=format&fit=crop" alt="Memory 3">
+        </div>
+    </div>
+
+    <section class="tribute-block reveal">
+        <h3>Endless Warmth</h3>
+        <p>For turning four walls into a sanctuary. No matter where I travel or what I do, coming back to you will always be coming home.</p>
+        <div class="art-divider"><span>❦</span></div>
+    </section>
+
+    <div class="image-block reveal">
+        <div class="art-frame">
+            <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=800&auto=format&fit=crop" alt="Memory 4">
+        </div>
+    </div>
+
+    <section class="tribute-block reveal">
+        <h3>Fierce Belief</h3>
+        <p>For being my first mentor and my greatest advocate. The foundation of my character was built by watching your dedication.</p>
+    </section>
+
+    <div class="image-block reveal">
+        <div class="art-frame">
+            <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?q=80&w=800&auto=format&fit=crop" alt="Memory 5">
+        </div>
+    </div>
+
+    <footer class="reveal">
+        <div class="art-divider" style="margin-bottom: 3rem;"><span>❀</span></div>
+        <div class="serif-footer">With profound gratitude and endless love,</div>
+        <span class="script signature">[your name]</span>
+    </footer>
+
+    <script>
+        const petalContainer = document.getElementById('petals');
+        const petalCount = 15;
+
+        for (let i = 0; i < petalCount; i++) {
+            let petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            let size = Math.random() * 15 + 10;
+            let leftPos = Math.random() * 100;
+            let duration = Math.random() * 8 + 7;
+            let delay = Math.random() * 10;
+
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${leftPos}vw`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `-${delay}s`;
+
+            petalContainer.appendChild(petal);
+        }
+
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15, 
+            rootMargin: "0px 0px -30px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        setTimeout(() => {
+            document.querySelector('.hero').classList.add('active');
+        }, 100);
+    </script>
+</body>
+</html>
